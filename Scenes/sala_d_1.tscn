@@ -2,10 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b2prftfe5brsg" path="res://Scripts/sala_d_1.gd" id="1_p06ik"]
 [ext_resource type="Texture2D" uid="uid://b3agg3bm77wy" path="res://assets/cenários/Direita 1.png" id="2_turah"]
-[ext_resource type="Texture2D" uid="uid://b51p2ikh5qg2l" path="res://assets/pilar.png" id="4_idmcg"]
-[ext_resource type="Texture2D" uid="uid://cc877gkgnybrh" path="res://assets/audio_icon.png" id="5_p3nf0"]
-[ext_resource type="Texture2D" uid="uid://tlghp7d533jc" path="res://assets/NPCs/char1_PH.png" id="6_p3nf0"]
-[ext_resource type="Texture2D" uid="uid://cnkljk7kpcj8e" path="res://assets/NPCs/char2_PH.png" id="7_gluyj"]
+[ext_resource type="Texture2D" uid="uid://b4tod8viona7t" path="res://assets/NPCs/char.png" id="6_p3nf0"]
 [ext_resource type="PackedScene" uid="uid://clhwy4s25q58h" path="res://Scenes/mute_button.tscn" id="9_gluyj"]
 [ext_resource type="AudioStream" uid="uid://cbaove4n8biym" path="res://assets/audios/sala 4.ogg" id="11_gluyj"]
 [ext_resource type="Script" uid="uid://c1khvnj6vvb73" path="res://Scripts/diag_script.gd" id="11_n0qxn"]
@@ -121,67 +118,6 @@ _data = {
 &"enter": SubResource("Animation_turah")
 }
 
-[sub_resource type="Animation" id="Animation_w6rf5"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../CanvasLayer/dialogue:visible")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("../CanvasLayer/dialogue/box/text:text")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": ["blah blah blah"]
-}
-
-[sub_resource type="Animation" id="Animation_jjmmt"]
-resource_name = "test"
-length = 4.0
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../CanvasLayer/dialogue:visible")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 4),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [true, false]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("../CanvasLayer/dialogue/box/text:text")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 2),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": ["[color=lightblue]Johnny Joestar[/color]:[shake] GYRO! O QUE É UMA MÁQUINA DE TURING??[/shake]", "[color=lime]Gyro[/color]: Eu não sei...isso é assustador"]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_37cj1"]
-_data = {
-&"RESET": SubResource("Animation_w6rf5"),
-&"test": SubResource("Animation_jjmmt")
-}
-
 [node name="salaD1" type="Node2D" unique_id=128892462]
 script = ExtResource("1_p06ik")
 
@@ -194,19 +130,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_turah")
-
-[node name="pilar" type="Sprite2D" parent="CanvasLayer" unique_id=1794588401]
-position = Vector2(567, 445)
-texture = ExtResource("4_idmcg")
-
-[node name="audio" type="TextureButton" parent="CanvasLayer/pilar" unique_id=372614249]
-offset_left = -88.0
-offset_top = -169.0
-offset_right = 452.0
-offset_bottom = 331.0
-scale = Vector2(0.3, 0.3)
-toggle_mode = true
-texture_normal = ExtResource("5_p3nf0")
 
 [node name="continuar" type="TextureButton" parent="CanvasLayer" unique_id=89744235]
 anchors_preset = -1
@@ -239,20 +162,15 @@ offset_right = -22.0
 offset_bottom = 76.0
 grow_horizontal = 0
 
-[node name="dialogue" type="CanvasLayer" parent="CanvasLayer" unique_id=129665393]
+[node name="dialogue" type="CanvasLayer" parent="CanvasLayer" unique_id=780478366]
 visible = false
 
-[node name="char1" type="Sprite2D" parent="CanvasLayer/dialogue" unique_id=458026547]
-position = Vector2(256, 428.99997)
-scale = Vector2(1.14, 1.14)
+[node name="char1" type="Sprite2D" parent="CanvasLayer/dialogue" unique_id=405264650]
+position = Vector2(223, 310)
+scale = Vector2(0.8, 0.8)
 texture = ExtResource("6_p3nf0")
 
-[node name="char2" type="Sprite2D" parent="CanvasLayer/dialogue" unique_id=1406186248]
-position = Vector2(882.99994, 499)
-scale = Vector2(1.76, 1.76)
-texture = ExtResource("7_gluyj")
-
-[node name="box" type="ColorRect" parent="CanvasLayer/dialogue" unique_id=1758707117]
+[node name="box" type="ColorRect" parent="CanvasLayer/dialogue" unique_id=1195967904]
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
@@ -262,7 +180,7 @@ grow_horizontal = 2
 grow_vertical = 0
 color = Color(0, 0, 0, 1)
 
-[node name="text" type="RichTextLabel" parent="CanvasLayer/dialogue/box" unique_id=1704220994]
+[node name="text" type="RichTextLabel" parent="CanvasLayer/dialogue/box" unique_id=1837103878]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -319,15 +237,9 @@ max_distance = 800.0
 
 [node name="Interaction" type="Node" parent="." unique_id=40244990 node_paths=PackedStringArray("dialogue_animation")]
 script = ExtResource("11_n0qxn")
-dialogue_animation = NodePath("AnimationPlayer")
+dialogue_animation = NodePath("")
 animation_name = "test"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Interaction" unique_id=944230892]
-libraries/ = SubResource("AnimationLibrary_37cj1")
-
-[connection signal="mouse_entered" from="CanvasLayer/pilar/audio" to="." method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="CanvasLayer/pilar/audio" to="." method="_on_mouse_exited"]
-[connection signal="toggled" from="CanvasLayer/pilar/audio" to="." method="_on_music_toggled"]
 [connection signal="mouse_entered" from="CanvasLayer/continuar" to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="CanvasLayer/continuar" to="." method="_on_mouse_exited"]
 [connection signal="pressed" from="CanvasLayer/continuar" to="." method="_on_continuar_pressed"]

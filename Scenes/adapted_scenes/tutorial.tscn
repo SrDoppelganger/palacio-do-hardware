@@ -6,12 +6,13 @@
 [ext_resource type="AudioStream" uid="uid://bp8cnj3r8qfc7" path="res://assets/audios/intro/controls_TTS.mp3" id="3_gm5dw"]
 [ext_resource type="AudioStream" uid="uid://b2tfjcdetr2nf" path="res://assets/audios/intro/confirm_TTS.mp3" id="4_ghna5"]
 [ext_resource type="AudioStream" uid="uid://c05cs483hq1uh" path="res://assets/audios/accept.mp3" id="6_gm5dw"]
+[ext_resource type="PackedScene" uid="uid://bcypcan63k1to" path="res://Scenes/adapted_scenes/adapt.tscn" id="7_ghna5"]
 
 [sub_resource type="Animation" id="Animation_gm5dw"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
-tracks/0/enabled = true
+tracks/0/enabled = false
 tracks/0/path = NodePath("controls:playing")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
@@ -23,7 +24,7 @@ tracks/0/keys = {
 }
 tracks/1/type = "value"
 tracks/1/imported = false
-tracks/1/enabled = true
+tracks/1/enabled = false
 tracks/1/path = NodePath("interact:playing")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
@@ -35,7 +36,7 @@ tracks/1/keys = {
 }
 tracks/2/type = "value"
 tracks/2/imported = false
-tracks/2/enabled = true
+tracks/2/enabled = false
 tracks/2/path = NodePath("confirm:playing")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
@@ -47,7 +48,7 @@ tracks/2/keys = {
 }
 tracks/3/type = "value"
 tracks/3/imported = false
-tracks/3/enabled = true
+tracks/3/enabled = false
 tracks/3/path = NodePath("outro:playing")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
@@ -59,7 +60,7 @@ tracks/3/keys = {
 }
 tracks/4/type = "value"
 tracks/4/imported = false
-tracks/4/enabled = true
+tracks/4/enabled = false
 tracks/4/path = NodePath("CanvasLayer/textboxes/intro_text:visible")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
@@ -83,7 +84,7 @@ tracks/5/keys = {
 }
 tracks/6/type = "value"
 tracks/6/imported = false
-tracks/6/enabled = true
+tracks/6/enabled = false
 tracks/6/path = NodePath("intro:playing")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
@@ -95,7 +96,7 @@ tracks/6/keys = {
 }
 tracks/7/type = "value"
 tracks/7/imported = false
-tracks/7/enabled = true
+tracks/7/enabled = false
 tracks/7/path = NodePath("CanvasLayer/textboxes/outro_text:visible")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
@@ -280,17 +281,15 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -422.25
-offset_top = -90.625
-offset_right = 422.25
-offset_bottom = 90.625
+offset_left = -434.0
+offset_top = -119.0
+offset_right = 456.25
+offset_bottom = 107.625
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/normal_font_size = 32
 bbcode_enabled = true
-text = "Bem-vindo ao palácio do Hardware, esta experiência utiliza um esquema de controles adaptado.
-Para ouvir os controles aperte a tecla [color=yellow]ESPAÇO[/color]
-Se você já sabe os controles, aperte a tecla [color=yellow]W[/color]"
+text = "Bem-vindo, ao palácio do conhecimento! Esta experiência utiliza um esquema de controles adaptado. Para ouvir os controles, pressione a tecla de [color=yellow]ESPAÇO[/color]. Caso já saiba os controles, pressione a tecla [color=yellow]W[/color]."
 horizontal_alignment = 1
 
 [node name="outro_text" type="RichTextLabel" parent="CanvasLayer/textboxes" unique_id=2124192642]
@@ -308,7 +307,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/normal_font_size = 32
 bbcode_enabled = true
-text = "[wave freq=2.0]Aproveite sua visita ao Palácio do Hardware ;)"
+text = "[wave freq=2.0]Aproveite sua visita ao Palácio do Conhecimento ;)"
 horizontal_alignment = 1
 
 [node name="controls_text" type="RichTextLabel" parent="CanvasLayer/textboxes" unique_id=83196941]
@@ -326,29 +325,33 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/normal_font_size = 32
 bbcode_enabled = true
-text = "Esta experiência utiliza as teclas [color=yellow]W A S D[/color] e [color=yellow]ESPAÇO[/color].
-use [color=yellow]W[/color] e [color=yellow]S[/color] para escolher os itens acima e embaixo de você
-e as teclas [color=yellow]A[/color] e [color=yellow]D[/color] para escolher as portas na esquerda e na direita.
-Você também pode usar a tecla [color=yellow]ESPAÇO  [/color] para interagir com objetos na sala"
+text = "Utilize as teclas W, A, S e D para explorar as salas da ala de Hardware, e utilize a tecla de ESPAÇO para interagir com os conhecimentos guardados naquela sala. você saberá que tem uma porta naquela sala quando ouvir o som: "
 horizontal_alignment = 1
 
 [node name="intro" type="AudioStreamPlayer" parent="." unique_id=224568316]
 stream = ExtResource("2_gm5dw")
+volume_db = -20.0
 
 [node name="outro" type="AudioStreamPlayer" parent="." unique_id=984231794]
 stream = ExtResource("2_0k0dm")
+volume_db = -20.0
 
 [node name="controls" type="AudioStreamPlayer" parent="." unique_id=495618466]
 stream = ExtResource("3_gm5dw")
+volume_db = -20.0
 
 [node name="confirm" type="AudioStreamPlayer" parent="." unique_id=2125323519]
 stream = ExtResource("4_ghna5")
+volume_db = -20.0
 
 [node name="interact" type="AudioStreamPlayer" parent="." unique_id=1879930058]
 stream = ExtResource("6_gm5dw")
+volume_db = -20.0
 
 [node name="animation" type="AnimationPlayer" parent="." unique_id=429940062]
 libraries/ = SubResource("AnimationLibrary_bxla7")
 autoplay = &"intro"
+
+[node name="Adapt" parent="." unique_id=38215414 instance=ExtResource("7_ghna5")]
 
 [connection signal="animation_finished" from="animation" to="." method="_on_animation_animation_finished"]

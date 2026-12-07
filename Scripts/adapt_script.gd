@@ -24,3 +24,8 @@ func _process(_delta: float) -> void:
 		D_signal.emit();
 	if Input.is_action_just_pressed("LISTEN"):
 		animation.play(animation_name);
+	if Input.is_action_just_pressed("TUTORIAL"):
+		if get_tree().current_scene.name == "Tutorial":
+			print("você já está no tutorial");
+		else:
+			get_tree().change_scene_to_file("res://Scenes/adapted_scenes/tutorial.tscn");

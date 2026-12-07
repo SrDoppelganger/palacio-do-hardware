@@ -8,9 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://b51p2ikh5qg2l" path="res://assets/pilar.png" id="7_xudvs"]
 [ext_resource type="Texture2D" uid="uid://cg8o35xdor2ii" path="res://assets/quadro_peq.png" id="8_1wyls"]
 [ext_resource type="Texture2D" uid="uid://cx244nbi7a6e6" path="res://assets/cgi_ref_placeholder.jpg" id="8_53lhh"]
-[ext_resource type="Texture2D" uid="uid://tlghp7d533jc" path="res://assets/NPCs/char1_PH.png" id="13_5sr41"]
+[ext_resource type="Texture2D" uid="uid://b4tod8viona7t" path="res://assets/NPCs/char.png" id="9_5sr41"]
 [ext_resource type="AudioStream" uid="uid://dvs3uixucuqnn" path="res://assets/audios/sala 3 .2.ogg" id="14_0vhqk"]
-[ext_resource type="Texture2D" uid="uid://cnkljk7kpcj8e" path="res://assets/NPCs/char2_PH.png" id="14_67nwu"]
 [ext_resource type="Script" uid="uid://c1khvnj6vvb73" path="res://Scripts/diag_script.gd" id="15_0vhqk"]
 [ext_resource type="AudioStream" uid="uid://cjtacucpeckyj" path="res://assets/audios/sala 3 .4.ogg" id="15_67nwu"]
 [ext_resource type="PackedScene" uid="uid://bcypcan63k1to" path="res://Scenes/adapted_scenes/adapt.tscn" id="16_67nwu"]
@@ -103,58 +102,10 @@ _data = {
 
 [sub_resource type="Animation" id="Animation_w6rf5"]
 length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../CanvasLayer/dialogue:visible")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("../CanvasLayer/dialogue/box/text:text")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": ["blah blah blah"]
-}
 
 [sub_resource type="Animation" id="Animation_jjmmt"]
 resource_name = "test"
 length = 4.0
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../CanvasLayer/dialogue:visible")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 4),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [true, false]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("../CanvasLayer/dialogue/box/text:text")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 2),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": ["[color=lightblue]Johnny Joestar[/color]:[shake] GYRO! O QUE É UMA MÁQUINA DE TURING??[/shake]", "[color=lime]Gyro[/color]: Eu não sei...isso é assustador"]
-}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_67nwu"]
 _data = {
@@ -240,20 +191,15 @@ offset_right = -22.0
 offset_bottom = 76.0
 grow_horizontal = 0
 
-[node name="dialogue" type="CanvasLayer" parent="CanvasLayer" unique_id=1400181750]
+[node name="dialogue" type="CanvasLayer" parent="CanvasLayer" unique_id=1471294692]
 visible = false
 
-[node name="char1" type="Sprite2D" parent="CanvasLayer/dialogue" unique_id=1012153895]
-position = Vector2(256, 428.99997)
-scale = Vector2(1.14, 1.14)
-texture = ExtResource("13_5sr41")
+[node name="char1" type="Sprite2D" parent="CanvasLayer/dialogue" unique_id=864268586]
+position = Vector2(223, 310)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("9_5sr41")
 
-[node name="char2" type="Sprite2D" parent="CanvasLayer/dialogue" unique_id=798201711]
-position = Vector2(882.99994, 499)
-scale = Vector2(1.76, 1.76)
-texture = ExtResource("14_67nwu")
-
-[node name="box" type="ColorRect" parent="CanvasLayer/dialogue" unique_id=877973413]
+[node name="box" type="ColorRect" parent="CanvasLayer/dialogue" unique_id=393520779]
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
@@ -263,7 +209,7 @@ grow_horizontal = 2
 grow_vertical = 0
 color = Color(0, 0, 0, 1)
 
-[node name="text" type="RichTextLabel" parent="CanvasLayer/dialogue/box" unique_id=895671333]
+[node name="text" type="RichTextLabel" parent="CanvasLayer/dialogue/box" unique_id=1452549543]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5

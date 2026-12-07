@@ -50,6 +50,7 @@ text = "JOGAR"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1049048901]
 stream = ExtResource("5_yosvi")
+volume_db = -20.0
 autoplay = true
 
 [connection signal="mouse_entered" from="CanvasLayer/Jogar" to="." method="_on_mouse_entered"]

@@ -2,6 +2,7 @@ extends Node2D
 @onready var animation: AnimationPlayer = $animation
 @onready var intro: AudioStreamPlayer = $intro
 @onready var outro: AudioStreamPlayer = $outro
+@onready var controls: AudioStreamPlayer = $controls
 
 var skipped = false;
 
@@ -13,6 +14,7 @@ func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("UP"):
 		intro.playing = false
 		outro.playing =  false
+		controls.playing = false
 		skipped = true
 		animation.play("outro")
 	if Input.is_action_just_pressed("CONFIRM") and !skipped:

@@ -2,8 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dctmmyvmvyhyu" path="res://Scripts/sala_e_1.gd" id="1_ccymm"]
 [ext_resource type="Texture2D" uid="uid://dttckb6i2brkt" path="res://assets/cenários/Esquerda 1.png" id="2_3bj2o"]
-[ext_resource type="Texture2D" uid="uid://tlghp7d533jc" path="res://assets/NPCs/char1_PH.png" id="4_bsevs"]
-[ext_resource type="Texture2D" uid="uid://cnkljk7kpcj8e" path="res://assets/NPCs/char2_PH.png" id="5_w6rf5"]
+[ext_resource type="Texture2D" uid="uid://b4tod8viona7t" path="res://assets/NPCs/char.png" id="4_bsevs"]
 [ext_resource type="Script" uid="uid://c1khvnj6vvb73" path="res://Scripts/diag_script.gd" id="8_w6rf5"]
 [ext_resource type="PackedScene" uid="uid://clhwy4s25q58h" path="res://Scenes/mute_button.tscn" id="11_jhlwr"]
 [ext_resource type="PackedScene" uid="uid://bcypcan63k1to" path="res://Scenes/adapted_scenes/adapt.tscn" id="12_sjxtn"]
@@ -98,7 +97,7 @@ tracks/1/keys = {
 }
 
 [sub_resource type="Animation" id="Animation_jjmmt"]
-resource_name = "test"
+resource_name = "diag1"
 length = 4.0
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -122,13 +121,15 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": ["[color=lightblue]Johnny Joestar[/color]:[shake] GYRO! O QUE É UMA MÁQUINA DE TURING??[/shake]", "[color=lime]Gyro[/color]: Eu não sei...isso é assustador"]
+"values": ["Aqui, venha a conhecer a CPU, o processador. Ela é o rei do palácio. Lê as ordens, toma as decisões e comanda tudo o que acontece no
+reino", "Cada clique e cada tecla que você aperta chega até ela. O rei é muito rápido e resolve uma coisa de cada vez, em ordem. Mas resolve bilhões de
+coisas por segundo, e por isso parece que faz tudo ao mesmo tempo."]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_42hb7"]
 _data = {
 &"RESET": SubResource("Animation_w6rf5"),
-&"test": SubResource("Animation_jjmmt")
+&"diag1": SubResource("Animation_jjmmt")
 }
 
 [node name="salaE1" type="Node2D" unique_id=1440806903]
@@ -178,14 +179,9 @@ grow_horizontal = 0
 visible = false
 
 [node name="char1" type="Sprite2D" parent="CanvasLayer/dialogue" unique_id=981390964]
-position = Vector2(256, 428.99997)
-scale = Vector2(1.14, 1.14)
+position = Vector2(223, 310)
+scale = Vector2(0.8, 0.8)
 texture = ExtResource("4_bsevs")
-
-[node name="char2" type="Sprite2D" parent="CanvasLayer/dialogue" unique_id=296642614]
-position = Vector2(882.99994, 499)
-scale = Vector2(1.76, 1.76)
-texture = ExtResource("5_w6rf5")
 
 [node name="box" type="ColorRect" parent="CanvasLayer/dialogue" unique_id=1127923557]
 anchors_preset = 12
@@ -240,7 +236,7 @@ max_distance = 800.0
 [node name="Interaction" type="Node" parent="." unique_id=89881712 node_paths=PackedStringArray("dialogue_animation")]
 script = ExtResource("8_w6rf5")
 dialogue_animation = NodePath("AnimationPlayer")
-animation_name = "test"
+animation_name = "diag1"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Interaction" unique_id=974781336]
 libraries/ = SubResource("AnimationLibrary_42hb7")

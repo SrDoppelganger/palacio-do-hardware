@@ -1,22 +1,22 @@
-[gd_scene load_steps=5 format=3 uid="uid://dvusva6yf6fe0"]
+[gd_scene format=3 uid="uid://dvusva6yf6fe0"]
 
 [ext_resource type="Script" uid="uid://c7361qhfp0rsk" path="res://Scripts/soundtrack.gd" id="1_v18me"]
 [ext_resource type="AudioStream" uid="uid://1y0pmc32rahl" path="res://assets/audios/Museu.ogg" id="2_ahp3e"]
 [ext_resource type="AudioStream" uid="uid://c05cs483hq1uh" path="res://assets/audios/accept.mp3" id="3_34duy"]
 [ext_resource type="AudioStream" uid="uid://xm6btb157jmr" path="res://assets/audios/denied.mp3" id="4_og2am"]
 
-[node name="Soundtrack" type="Node"]
+[node name="Soundtrack" type="Node" unique_id=1206566064]
 script = ExtResource("1_v18me")
 
-[node name="bgm" type="AudioStreamPlayer" parent="."]
+[node name="bgm" type="AudioStreamPlayer" parent="." unique_id=761659680]
 unique_name_in_owner = true
 stream = ExtResource("2_ahp3e")
-volume_db = -10.0
+volume_db = -25.0
 bus = &"Music"
 parameters/looping = true
 
-[node name="accept" type="AudioStreamPlayer" parent="."]
+[node name="accept" type="AudioStreamPlayer" parent="." unique_id=1271202667]
 stream = ExtResource("3_34duy")
 
-[node name="denied" type="AudioStreamPlayer" parent="."]
+[node name="denied" type="AudioStreamPlayer" parent="." unique_id=436649448]
 stream = ExtResource("4_og2am")

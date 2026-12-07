@@ -2,13 +2,10 @@
 
 [ext_resource type="Script" uid="uid://dpf2f5j24hucu" path="res://Scripts/sala_e_2.gd" id="1_8iquw"]
 [ext_resource type="Texture2D" uid="uid://bx00hvrojm0hs" path="res://assets/cenários/Esquerda 2.png" id="2_6xvro"]
-[ext_resource type="Texture2D" uid="uid://cc877gkgnybrh" path="res://assets/audio_icon.png" id="6_tmpwv"]
 [ext_resource type="PackedScene" uid="uid://clhwy4s25q58h" path="res://Scenes/mute_button.tscn" id="7_hlinm"]
-[ext_resource type="Texture2D" uid="uid://b51p2ikh5qg2l" path="res://assets/pilar.png" id="7_jgq17"]
 [ext_resource type="Texture2D" uid="uid://cg8o35xdor2ii" path="res://assets/quadro_peq.png" id="8_6oh3s"]
 [ext_resource type="VideoStream" uid="uid://bual58t026qk2" path="res://assets/animacoes/Animação-2.ogv" id="8_6xvro"]
-[ext_resource type="Texture2D" uid="uid://tlghp7d533jc" path="res://assets/NPCs/char1_PH.png" id="8_8plj6"]
-[ext_resource type="Texture2D" uid="uid://cnkljk7kpcj8e" path="res://assets/NPCs/char2_PH.png" id="9_xo4jl"]
+[ext_resource type="Texture2D" uid="uid://b4tod8viona7t" path="res://assets/NPCs/char.png" id="8_8plj6"]
 [ext_resource type="AudioStream" uid="uid://bd5lywni5a6sp" path="res://assets/audios/sala 1.ogg" id="12_8plj6"]
 [ext_resource type="Script" uid="uid://c1khvnj6vvb73" path="res://Scripts/diag_script.gd" id="13_o3iad"]
 [ext_resource type="AudioStream" uid="uid://dc6ue54crlyke" path="res://assets/audios/cue.mp3" id="13_vt6tj"]
@@ -102,8 +99,11 @@ tracks/1/keys = {
 "values": ["blah blah blah"]
 }
 
+[sub_resource type="Animation" id="Animation_6xvro"]
+resource_name = "diag2"
+
 [sub_resource type="Animation" id="Animation_jjmmt"]
-resource_name = "test"
+resource_name = "diag1"
 length = 4.0
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -127,12 +127,15 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": ["[color=lightblue]Johnny Joestar[/color]:[shake] GYRO! O QUE É UMA MÁQUINA DE TURING??[/shake]", "[color=lime]Gyro[/color]: Eu não sei...isso é assustador"]
+"values": ["Aqui, venha a conhecer a CPU, o processador. Ela é o rei do palácio. Lê as ordens, toma as decisões e comanda tudo o que acontece no
+reino", "Cada clique e cada tecla que você aperta chega até ela. O rei é muito rápido e resolve uma coisa de cada vez, em ordem. Mas resolve bilhões de
+coisas por segundo, e por isso parece que faz tudo ao mesmo tempo."]
 }
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_luwqe"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8plj6"]
 _data = {
 &"RESET": SubResource("Animation_w6rf5"),
+&"diag2": SubResource("Animation_6xvro"),
 &"test": SubResource("Animation_jjmmt")
 }
 
@@ -161,20 +164,6 @@ offset_right = -11.0
 offset_bottom = 59.704
 grow_horizontal = 0
 
-[node name="pilar2" type="Sprite2D" parent="CanvasLayer" unique_id=671416217]
-position = Vector2(548, 491)
-scale = Vector2(1.3125, 1.23828)
-texture = ExtResource("7_jgq17")
-
-[node name="music" type="TextureButton" parent="CanvasLayer/pilar2" unique_id=2078341432]
-offset_left = -86.0952
-offset_top = -171.205
-offset_right = 453.905
-offset_bottom = 328.795
-scale = Vector2(0.3, 0.3)
-toggle_mode = true
-texture_normal = ExtResource("6_tmpwv")
-
 [node name="quadro1" type="Sprite2D" parent="CanvasLayer" unique_id=1145520026]
 position = Vector2(299.00003, 274)
 scale = Vector2(0.686137, 0.682941)
@@ -201,20 +190,15 @@ offset_top = 20.0
 offset_right = 1130.0
 offset_bottom = 76.0
 
-[node name="dialogue" type="CanvasLayer" parent="CanvasLayer" unique_id=644200862]
+[node name="dialogue" type="CanvasLayer" parent="CanvasLayer" unique_id=576990350]
 visible = false
 
-[node name="char1" type="Sprite2D" parent="CanvasLayer/dialogue" unique_id=660684856]
-position = Vector2(256, 428.99997)
-scale = Vector2(1.14, 1.14)
+[node name="char1" type="Sprite2D" parent="CanvasLayer/dialogue" unique_id=462882358]
+position = Vector2(223, 310)
+scale = Vector2(0.8, 0.8)
 texture = ExtResource("8_8plj6")
 
-[node name="char2" type="Sprite2D" parent="CanvasLayer/dialogue" unique_id=1458729887]
-position = Vector2(882.99994, 499)
-scale = Vector2(1.76, 1.76)
-texture = ExtResource("9_xo4jl")
-
-[node name="box" type="ColorRect" parent="CanvasLayer/dialogue" unique_id=698739845]
+[node name="box" type="ColorRect" parent="CanvasLayer/dialogue" unique_id=522025656]
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
@@ -224,7 +208,7 @@ grow_horizontal = 2
 grow_vertical = 0
 color = Color(0, 0, 0, 1)
 
-[node name="text" type="RichTextLabel" parent="CanvasLayer/dialogue/box" unique_id=1292527625]
+[node name="text" type="RichTextLabel" parent="CanvasLayer/dialogue/box" unique_id=1771236996]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -271,16 +255,13 @@ max_distance = 800.0
 [node name="Interaction" type="Node" parent="." unique_id=1817677281 node_paths=PackedStringArray("dialogue_animation")]
 script = ExtResource("13_o3iad")
 dialogue_animation = NodePath("AnimationPlayer")
-animation_name = "test"
+animation_name = "diag2"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Interaction" unique_id=956601687]
-libraries/ = SubResource("AnimationLibrary_luwqe")
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Interaction" unique_id=966602214]
+libraries/ = SubResource("AnimationLibrary_8plj6")
 
 [connection signal="mouse_entered" from="CanvasLayer/salaE1" to="." method="_on_sala_e_1_mouse_entered"]
 [connection signal="mouse_exited" from="CanvasLayer/salaE1" to="." method="_on_sala_e_1_mouse_exited"]
 [connection signal="pressed" from="CanvasLayer/salaE1" to="." method="_on_sala_e_1_pressed"]
-[connection signal="mouse_entered" from="CanvasLayer/pilar2/music" to="." method="_on_music_mouse_entered"]
-[connection signal="mouse_exited" from="CanvasLayer/pilar2/music" to="." method="_on_music_mouse_exited"]
-[connection signal="toggled" from="CanvasLayer/pilar2/music" to="." method="_on_music_toggled"]
 [connection signal="D_signal" from="Adapt" to="." method="_on_sala_e_1_pressed"]
 [connection signal="Interact" from="Adapt" to="Interaction" method="play_animation"]
