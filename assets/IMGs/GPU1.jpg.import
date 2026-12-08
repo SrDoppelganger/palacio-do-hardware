@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ddrcin238jt4d"
-path="res://.godot/imported/animaking1.jpg-16a6361e7b946b3aa179e035f052a237.ctex"
+uid="uid://csabfydfvcieg"
+path="res://.godot/imported/GPU1.jpg-75026637aaef1191ec9a9e507f3a3c25.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/animaking1.jpg"
-dest_files=["res://.godot/imported/animaking1.jpg-16a6361e7b946b3aa179e035f052a237.ctex"]
+source_file="res://assets/IMGs/GPU1.jpg"
+dest_files=["res://.godot/imported/GPU1.jpg-75026637aaef1191ec9a9e507f3a3c25.ctex"]
 
 [params]
 
