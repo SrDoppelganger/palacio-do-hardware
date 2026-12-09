@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b2prftfe5brsg" path="res://Scripts/sala_d_1.gd" id="1_p06ik"]
 [ext_resource type="Texture2D" uid="uid://b3agg3bm77wy" path="res://assets/cenários/Direita 1.png" id="2_turah"]
 [ext_resource type="Texture2D" uid="uid://b4tod8viona7t" path="res://assets/NPCs/char.png" id="6_p3nf0"]
+[ext_resource type="AudioStream" uid="uid://b6cx01r2hsqid" path="res://assets/audios/notif.mp3" id="8_idmcg"]
 [ext_resource type="PackedScene" uid="uid://clhwy4s25q58h" path="res://Scenes/mute_button.tscn" id="9_gluyj"]
 [ext_resource type="AudioStream" uid="uid://cbaove4n8biym" path="res://assets/audios/sala 4.ogg" id="11_gluyj"]
 [ext_resource type="Script" uid="uid://c1khvnj6vvb73" path="res://Scripts/diag_script.gd" id="11_n0qxn"]
@@ -38,7 +39,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Surround/object2:playing")
+tracks/2/path = NodePath("Surround/right_door:playing")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -47,22 +48,10 @@ tracks/2/keys = {
 "update": 1,
 "values": [true]
 }
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Surround/right_door:playing")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
 
 [sub_resource type="Animation" id="Animation_turah"]
 resource_name = "enter"
-length = 2.5
+length = 2.9666667
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -90,23 +79,11 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Surround/object2:playing")
+tracks/2/path = NodePath("Surround/right_door:playing")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(1.23, 2.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [true, false]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Surround/right_door:playing")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(1.89, 3.2),
+"times": PackedFloat32Array(1.1666666, 2.3333333),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [true, false]
@@ -116,6 +93,98 @@ tracks/3/keys = {
 _data = {
 &"RESET": SubResource("Animation_2wb5d"),
 &"enter": SubResource("Animation_turah")
+}
+
+[sub_resource type="Animation" id="Animation_w6rf5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../CanvasLayer/dialogue:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../CanvasLayer/dialogue/box/text:text")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["blah blah blah"]
+}
+
+[sub_resource type="Animation" id="Animation_jjmmt"]
+resource_name = "diag1"
+length = 4.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../CanvasLayer/dialogue:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../CanvasLayer/dialogue/box/text:text")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": ["Aqui, venha a conhecer a CPU, o processador. Ela é o rei do palácio. Lê as ordens, toma as decisões e comanda tudo o que acontece no
+reino", "Cada clique e cada tecla que você aperta chega até ela. O rei é muito rápido e resolve uma coisa de cada vez, em ordem. Mas resolve bilhões de
+coisas por segundo, e por isso parece que faz tudo ao mesmo tempo."]
+}
+
+[sub_resource type="Animation" id="Animation_ivrye"]
+resource_name = "diag3"
+length = 8.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../CanvasLayer/dialogue:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 7.9666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../CanvasLayer/dialogue/box/text:text")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2.0333333, 4, 6.0333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": ["Entre no salão do conselho. Esta é a memória primária, também chamada de RAM.", "É onde ficam, bem à mão do rei, todos os documentos que ele está usando agora.", "É muito rápida, mas tem uma característica importante: ela esquece tudo quando o computador é desligado. É como esvaziar o salão no fim do dia.", "Quanto maior o salão, mais assuntos o rei consegue tratar ao mesmo tempo, sem se atrapalhar."]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ivrye"]
+_data = {
+&"RESET": SubResource("Animation_w6rf5"),
+&"diag1": SubResource("Animation_jjmmt"),
+&"diag3": SubResource("Animation_ivrye")
 }
 
 [node name="salaD1" type="Node2D" unique_id=128892462]
@@ -221,13 +290,8 @@ stream = ExtResource("15_turah")
 max_distance = 800.0
 
 [node name="object1" type="AudioStreamPlayer2D" parent="Surround" unique_id=2049165842]
-position = Vector2(501, 348)
-stream = ExtResource("15_turah")
-max_distance = 800.0
-
-[node name="object2" type="AudioStreamPlayer2D" parent="Surround" unique_id=509907528]
-position = Vector2(702, 349)
-stream = ExtResource("15_turah")
+position = Vector2(606, 267)
+stream = ExtResource("8_idmcg")
 max_distance = 800.0
 
 [node name="right_door" type="AudioStreamPlayer2D" parent="Surround" unique_id=1974874189]
@@ -237,8 +301,11 @@ max_distance = 800.0
 
 [node name="Interaction" type="Node" parent="." unique_id=40244990 node_paths=PackedStringArray("dialogue_animation")]
 script = ExtResource("11_n0qxn")
-dialogue_animation = NodePath("")
-animation_name = "test"
+dialogue_animation = NodePath("AnimationPlayer")
+animation_name = "diag3"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Interaction" unique_id=1216758003]
+libraries/ = SubResource("AnimationLibrary_ivrye")
 
 [connection signal="mouse_entered" from="CanvasLayer/continuar" to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="CanvasLayer/continuar" to="." method="_on_mouse_exited"]
@@ -249,3 +316,4 @@ animation_name = "test"
 [connection signal="A_signal" from="Adapt" to="." method="_on_voltar_pressed"]
 [connection signal="D_signal" from="Adapt" to="." method="_on_continuar_pressed"]
 [connection signal="Interact" from="Adapt" to="Interaction" method="play_animation"]
+[connection signal="Mute_signal" from="Adapt" to="CanvasLayer/Mute_Button" method="_on_pressed"]

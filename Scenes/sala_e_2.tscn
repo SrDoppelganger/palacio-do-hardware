@@ -2,10 +2,12 @@
 
 [ext_resource type="Script" uid="uid://dpf2f5j24hucu" path="res://Scripts/sala_e_2.gd" id="1_8iquw"]
 [ext_resource type="Texture2D" uid="uid://bx00hvrojm0hs" path="res://assets/cenários/Esquerda 2.png" id="2_6xvro"]
+[ext_resource type="Texture2D" uid="uid://csabfydfvcieg" path="res://assets/IMGs/GPU1.jpg" id="4_6xvro"]
+[ext_resource type="Texture2D" uid="uid://coq6piekt6f75" path="res://assets/IMGs/GPU2.jpg" id="5_tmpwv"]
 [ext_resource type="PackedScene" uid="uid://clhwy4s25q58h" path="res://Scenes/mute_button.tscn" id="7_hlinm"]
 [ext_resource type="Texture2D" uid="uid://cg8o35xdor2ii" path="res://assets/quadro_peq.png" id="8_6oh3s"]
-[ext_resource type="VideoStream" uid="uid://bual58t026qk2" path="res://assets/animacoes/Animação-2.ogv" id="8_6xvro"]
 [ext_resource type="Texture2D" uid="uid://b4tod8viona7t" path="res://assets/NPCs/char.png" id="8_8plj6"]
+[ext_resource type="AudioStream" uid="uid://b6cx01r2hsqid" path="res://assets/audios/notif.mp3" id="10_8plj6"]
 [ext_resource type="AudioStream" uid="uid://bd5lywni5a6sp" path="res://assets/audios/sala 1.ogg" id="12_8plj6"]
 [ext_resource type="Script" uid="uid://c1khvnj6vvb73" path="res://Scripts/diag_script.gd" id="13_o3iad"]
 [ext_resource type="AudioStream" uid="uid://dc6ue54crlyke" path="res://assets/audios/cue.mp3" id="13_vt6tj"]
@@ -101,6 +103,32 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_6xvro"]
 resource_name = "diag2"
+length = 6.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../CanvasLayer/dialogue:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../CanvasLayer/dialogue/box/text:text")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2, 4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": ["Ouça o barulho animado dos artesãos do palácio. Esta é a GPU, o processador gráfico.", "São milhares de artesãos, cada um fazendo uma tarefa pequena e simples, mas todos trabalhando juntos, ao mesmo tempo.", "Eles são ótimos para criar imagens, animações e efeitos de jogos. Hoje também ajudam em
+tarefas de inteligência artificial."]
+}
 
 [sub_resource type="Animation" id="Animation_jjmmt"]
 resource_name = "diag1"
@@ -169,20 +197,21 @@ position = Vector2(299.00003, 274)
 scale = Vector2(0.686137, 0.682941)
 texture = ExtResource("8_6oh3s")
 
-[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="CanvasLayer/quadro1" unique_id=929163184]
-offset_left = -123.882
-offset_top = -125.926
-offset_right = 436.118
-offset_bottom = 434.074
-scale = Vector2(0.45, 0.5)
-stream = ExtResource("8_6xvro")
-autoplay = true
-loop = true
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/quadro1" unique_id=1058963445]
+position = Vector2(2.3630977, 13.158104)
+rotation = 1.5707964
+scale = Vector2(0.31708542, 0.5387709)
+texture = ExtResource("4_6xvro")
 
 [node name="quadro2" type="Sprite2D" parent="CanvasLayer" unique_id=2028089951]
 position = Vector2(573, 163)
 scale = Vector2(0.698209, 0.710882)
 texture = ExtResource("8_6oh3s")
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/quadro2" unique_id=1903634622]
+position = Vector2(4.2967496, 12.660337)
+scale = Vector2(0.6304937, 0.6304937)
+texture = ExtResource("5_tmpwv")
 
 [node name="Mute_Button" parent="CanvasLayer" unique_id=1281340602 instance=ExtResource("7_hlinm")]
 offset_left = 1074.0
@@ -244,7 +273,7 @@ autoplay = &"enter"
 
 [node name="object1" type="AudioStreamPlayer2D" parent="Surround" unique_id=581068999]
 position = Vector2(573, 391)
-stream = ExtResource("13_vt6tj")
+stream = ExtResource("10_8plj6")
 max_distance = 800.0
 
 [node name="right_door" type="AudioStreamPlayer2D" parent="Surround" unique_id=527593083]
@@ -265,3 +294,4 @@ libraries/ = SubResource("AnimationLibrary_8plj6")
 [connection signal="pressed" from="CanvasLayer/salaE1" to="." method="_on_sala_e_1_pressed"]
 [connection signal="D_signal" from="Adapt" to="." method="_on_sala_e_1_pressed"]
 [connection signal="Interact" from="Adapt" to="Interaction" method="play_animation"]
+[connection signal="Mute_signal" from="Adapt" to="CanvasLayer/Mute_Button" method="_on_pressed"]

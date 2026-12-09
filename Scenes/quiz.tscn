@@ -281,5 +281,6 @@ offset_bottom = 168.0
 [connection signal="mouse_exited" from="CanvasLayer/Mute_Button" to="." method="_on_mouse_exited"]
 [connection signal="A_signal" from="Adapt" to="." method="_on_d_pressed"]
 [connection signal="D_signal" from="Adapt" to="." method="_on_b_pressed"]
+[connection signal="Mute_signal" from="Adapt" to="CanvasLayer/Mute_Button" method="_on_pressed"]
 [connection signal="S_signal" from="Adapt" to="." method="_on_c_pressed"]
 [connection signal="W_signal" from="Adapt" to="." method="_on_a_pressed"]

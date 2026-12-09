@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dctmmyvmvyhyu" path="res://Scripts/sala_e_1.gd" id="1_ccymm"]
 [ext_resource type="Texture2D" uid="uid://dttckb6i2brkt" path="res://assets/cenários/Esquerda 1.png" id="2_3bj2o"]
 [ext_resource type="Texture2D" uid="uid://b4tod8viona7t" path="res://assets/NPCs/char.png" id="4_bsevs"]
+[ext_resource type="AudioStream" uid="uid://b6cx01r2hsqid" path="res://assets/audios/notif.mp3" id="7_w6rf5"]
 [ext_resource type="Script" uid="uid://c1khvnj6vvb73" path="res://Scripts/diag_script.gd" id="8_w6rf5"]
 [ext_resource type="PackedScene" uid="uid://clhwy4s25q58h" path="res://Scenes/mute_button.tscn" id="11_jhlwr"]
 [ext_resource type="PackedScene" uid="uid://bcypcan63k1to" path="res://Scenes/adapted_scenes/adapt.tscn" id="12_sjxtn"]
@@ -34,10 +35,22 @@ tracks/1/keys = {
 "update": 1,
 "values": [true]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Surround/interact:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_sjxtn"]
 resource_name = "enter"
-length = 2.2
+length = 2.9666667
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -45,7 +58,7 @@ tracks/0/path = NodePath("Surround/left_door:playing")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1.4666667),
+"times": PackedFloat32Array(0, 1.1666666),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [true, false]
@@ -57,7 +70,19 @@ tracks/1/path = NodePath("Surround/right_door:playing")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.65, 2.0333333),
+"times": PackedFloat32Array(1.1, 2.2666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Surround/interact:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.6333333, 1.7666667),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [true, false]
@@ -121,9 +146,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": ["Aqui, venha a conhecer a CPU, o processador. Ela é o rei do palácio. Lê as ordens, toma as decisões e comanda tudo o que acontece no
-reino", "Cada clique e cada tecla que você aperta chega até ela. O rei é muito rápido e resolve uma coisa de cada vez, em ordem. Mas resolve bilhões de
-coisas por segundo, e por isso parece que faz tudo ao mesmo tempo."]
+"values": ["Aqui, venha a conhecer a CPU, o processador. Ela é o rei do palácio. Lê as ordens, toma as decisões e comanda tudo o que acontece no reino", "Cada clique e cada tecla que você aperta chega até ela. O rei é muito rápido e resolve uma coisa de cada vez, em ordem. Mas resolve bilhões de coisas por segundo, e por isso parece que faz tudo ao mesmo tempo."]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_42hb7"]
@@ -228,6 +251,11 @@ position = Vector2(8, 329)
 stream = ExtResource("13_u45et")
 max_distance = 800.0
 
+[node name="interact" type="AudioStreamPlayer2D" parent="Surround" unique_id=1314435015]
+position = Vector2(587, 134)
+stream = ExtResource("7_w6rf5")
+max_distance = 800.0
+
 [node name="right_door" type="AudioStreamPlayer2D" parent="Surround" unique_id=114202389]
 position = Vector2(1144, 327)
 stream = ExtResource("13_u45et")
@@ -250,3 +278,4 @@ libraries/ = SubResource("AnimationLibrary_42hb7")
 [connection signal="A_signal" from="Adapt" to="." method="_on_continuar_pressed"]
 [connection signal="D_signal" from="Adapt" to="." method="_on_voltar_pressed"]
 [connection signal="Interact" from="Adapt" to="Interaction" method="play_animation"]
+[connection signal="Mute_signal" from="Adapt" to="CanvasLayer/Mute_Button" method="_on_pressed"]

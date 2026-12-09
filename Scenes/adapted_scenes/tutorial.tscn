@@ -1,12 +1,16 @@
 [gd_scene format=3 uid="uid://4oxv3we31bxp"]
 
 [ext_resource type="Script" uid="uid://k1fabtoq37jf" path="res://Scripts/tutorial_script.gd" id="1_0k0dm"]
-[ext_resource type="AudioStream" uid="uid://c6kpyloqq6vc3" path="res://assets/audios/intro/outro_TTS.mp3" id="2_0k0dm"]
-[ext_resource type="AudioStream" uid="uid://bjhkk06knscbq" path="res://assets/audios/intro/intro(new).mp3" id="2_gm5dw"]
-[ext_resource type="AudioStream" uid="uid://bp8cnj3r8qfc7" path="res://assets/audios/intro/controls_TTS.mp3" id="3_gm5dw"]
+[ext_resource type="AudioStream" uid="uid://d0r6t7bevpfdr" path="res://assets/audios/new_intro/intro.ogg" id="2_ghna5"]
+[ext_resource type="AudioStream" uid="uid://cvtaytdkqr2lv" path="res://assets/audios/new_intro/outro.ogg" id="3_bxla7"]
+[ext_resource type="AudioStream" uid="uid://dqniqvs7sbcaw" path="res://assets/audios/new_intro/controls1.ogg" id="4_5cku3"]
 [ext_resource type="AudioStream" uid="uid://b2tfjcdetr2nf" path="res://assets/audios/intro/confirm_TTS.mp3" id="4_ghna5"]
 [ext_resource type="AudioStream" uid="uid://c05cs483hq1uh" path="res://assets/audios/accept.mp3" id="6_gm5dw"]
+[ext_resource type="AudioStream" uid="uid://01ebyqojqyqx" path="res://assets/audios/new_intro/controls2.ogg" id="7_bxla7"]
 [ext_resource type="PackedScene" uid="uid://bcypcan63k1to" path="res://Scenes/adapted_scenes/adapt.tscn" id="7_ghna5"]
+[ext_resource type="AudioStream" uid="uid://b0ml76ts47mlr" path="res://assets/audios/new_intro/controls3.ogg" id="8_5cku3"]
+[ext_resource type="AudioStream" uid="uid://bf55hrl3tnej4" path="res://assets/audios/new_intro/controls4.ogg" id="9_avv2u"]
+[ext_resource type="AudioStream" uid="uid://4jk1a1bf8blu" path="res://assets/audios/new_intro/sounds.ogg" id="10_l73qm"]
 
 [sub_resource type="Animation" id="Animation_gm5dw"]
 length = 0.001
@@ -25,7 +29,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = false
-tracks/1/path = NodePath("interact:playing")
+tracks/1/path = NodePath("outro:playing")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -37,7 +41,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = false
-tracks/2/path = NodePath("confirm:playing")
+tracks/2/path = NodePath("CanvasLayer/textboxes/intro_text:visible")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -48,8 +52,8 @@ tracks/2/keys = {
 }
 tracks/3/type = "value"
 tracks/3/imported = false
-tracks/3/enabled = false
-tracks/3/path = NodePath("outro:playing")
+tracks/3/enabled = true
+tracks/3/path = NodePath("CanvasLayer/textboxes/controls_text:visible")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -61,7 +65,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = false
-tracks/4/path = NodePath("CanvasLayer/textboxes/intro_text:visible")
+tracks/4/path = NodePath("intro:playing")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -72,8 +76,8 @@ tracks/4/keys = {
 }
 tracks/5/type = "value"
 tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("CanvasLayer/textboxes/controls_text:visible")
+tracks/5/enabled = false
+tracks/5/path = NodePath("CanvasLayer/textboxes/outro_text:visible")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -84,32 +88,32 @@ tracks/5/keys = {
 }
 tracks/6/type = "value"
 tracks/6/imported = false
-tracks/6/enabled = false
-tracks/6/path = NodePath("intro:playing")
+tracks/6/enabled = true
+tracks/6/path = NodePath("controls:stream")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [false]
+"values": [ExtResource("4_5cku3")]
 }
 tracks/7/type = "value"
 tracks/7/imported = false
-tracks/7/enabled = false
-tracks/7/path = NodePath("CanvasLayer/textboxes/outro_text:visible")
+tracks/7/enabled = true
+tracks/7/path = NodePath("CanvasLayer/textboxes/controls_text:text")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [false]
+"values": ["Utilize as teclas W, A, S e D para explorar as salas da ala de Hardware, e utilize a tecla de ESPAÇO para interagir com os conhecimentos guardados naquela sala. você saberá que tem uma porta naquela sala quando ouvir o som: "]
 }
 
 [sub_resource type="Animation" id="Animation_bxla7"]
 resource_name = "controls"
-length = 26.8
+length = 62.333332
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -117,58 +121,58 @@ tracks/0/path = NodePath("controls:playing")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 16.133333),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0.1, 16.2, 16.4, 36.866665, 37.233334, 40.9, 41.166668, 53.9, 54.133335, 61.966667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [true, false]
+"values": [true, false, true, false, true, false, true, false, true, false]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("interact:playing")
+tracks/1/path = NodePath("CanvasLayer/textboxes/intro_text:visible")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(16.166666, 16.666666, 24.9, 25.366667),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 1,
-"values": [true, false, true, false]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("confirm:playing")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(16.7, 24.866667),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [true, false]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("CanvasLayer/textboxes/intro_text:visible")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
 "times": PackedFloat32Array(0.033333335),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [false]
 }
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("CanvasLayer/textboxes/controls_text:visible")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CanvasLayer/textboxes/controls_text:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
 "times": PackedFloat32Array(0.23333333),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("controls:stream")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.03333333, 16.266666, 36.933334, 40.966667, 53.966667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("4_5cku3"), ExtResource("7_bxla7"), ExtResource("8_5cku3"), ExtResource("9_avv2u"), ExtResource("10_l73qm")]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("CanvasLayer/textboxes/controls_text:text")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 16.266666, 32.2, 36.933334, 40.966667, 53.966667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": ["Nesta experiência, você poderá explorar o palácio do conhecimento. Um local onde todo o conhecimento da humanidade é catalogado. Ao chegar no palácio, você se encontra preso na ala da computação e só poderá sair quando provar os seus conhecimentos sobre os componentes de hardware de um computador", "Utilize as teclas W, A, S e D para explorar as salas da ala de Hardware, e utilize a tecla de ESPAÇO para interagir com os conhecimentos guardados naquela sala. você saberá que tem uma porta naquela sala quando ouvir o som:", "e saberá que tem algum conhecimento para ser coletado quando ouvir o som:", "Você poderá ouvir os sons novamente, pressionando a tecla Q", "Lembre-se, seu objetivo é derrotar o anfitrião do hardware em uma competição de conhecimentos. Você também poderá utilizar as teclas W, A, S e D para responder às suas perguntas", "Você poderá silenciar a música apertando a tecla [color=yellow]M[/color]. e aumentar ou diminuir o volume apertando as teclas [color=yellow]+[/color] e [color=yellow]-[/color] a qualquer momento"]
 }
 
 [sub_resource type="Animation" id="Animation_ghna5"]
@@ -193,7 +197,7 @@ tracks/1/path = NodePath("intro:playing")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.03333334),
+"times": PackedFloat32Array(0.06666667),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
@@ -201,7 +205,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_5cku3"]
 resource_name = "outro"
-length = 7.0
+length = 4.0333333
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -209,7 +213,7 @@ tracks/0/path = NodePath("outro:playing")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.033333335, 6.7),
+"times": PackedFloat32Array(0.033333335, 3.6),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [true, false]
@@ -245,10 +249,10 @@ tracks/3/path = NodePath("CanvasLayer/textboxes/outro_text:visible")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0.033333335),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0.033333335, 3.6333334),
+"transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [true]
+"values": [true, false]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_bxla7"]
@@ -275,7 +279,6 @@ color = Color(0, 0, 0, 1)
 [node name="textboxes" type="Node" parent="CanvasLayer" unique_id=901928662]
 
 [node name="intro_text" type="RichTextLabel" parent="CanvasLayer/textboxes" unique_id=1930658073]
-visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -329,29 +332,25 @@ text = "Utilize as teclas W, A, S e D para explorar as salas da ala de Hardware,
 horizontal_alignment = 1
 
 [node name="intro" type="AudioStreamPlayer" parent="." unique_id=224568316]
-stream = ExtResource("2_gm5dw")
-volume_db = -20.0
+stream = ExtResource("2_ghna5")
 
 [node name="outro" type="AudioStreamPlayer" parent="." unique_id=984231794]
-stream = ExtResource("2_0k0dm")
-volume_db = -20.0
+stream = ExtResource("3_bxla7")
 
 [node name="controls" type="AudioStreamPlayer" parent="." unique_id=495618466]
-stream = ExtResource("3_gm5dw")
-volume_db = -20.0
+stream = ExtResource("4_5cku3")
 
 [node name="confirm" type="AudioStreamPlayer" parent="." unique_id=2125323519]
 stream = ExtResource("4_ghna5")
-volume_db = -20.0
 
 [node name="interact" type="AudioStreamPlayer" parent="." unique_id=1879930058]
 stream = ExtResource("6_gm5dw")
-volume_db = -20.0
 
 [node name="animation" type="AnimationPlayer" parent="." unique_id=429940062]
 libraries/ = SubResource("AnimationLibrary_bxla7")
 autoplay = &"intro"
 
 [node name="Adapt" parent="." unique_id=38215414 instance=ExtResource("7_ghna5")]
+volume_modifier = 5.0
 
 [connection signal="animation_finished" from="animation" to="." method="_on_animation_animation_finished"]

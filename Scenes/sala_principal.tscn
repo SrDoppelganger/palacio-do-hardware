@@ -186,4 +186,5 @@ panning_strength = 3.0
 [connection signal="pressed" from="CanvasLayer/porta_quiz" to="." method="_on_porta_quiz_pressed"]
 [connection signal="A_signal" from="Adapt" to="." method="_on_porta_esq_pressed"]
 [connection signal="D_signal" from="Adapt" to="." method="_on_porta_dir_pressed"]
+[connection signal="Mute_signal" from="Adapt" to="CanvasLayer/Mute_Button" method="_on_pressed"]
 [connection signal="W_signal" from="Adapt" to="." method="_on_porta_quiz_pressed"]

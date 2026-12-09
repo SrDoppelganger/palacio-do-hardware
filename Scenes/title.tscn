@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://ga4cq67baui8" path="res://assets/cenários/title_PH.jpg" id="2_yosvi"]
 [ext_resource type="FontFile" uid="uid://d2thbakf2hu5y" path="res://assets/fontes/pixel_operator/PixelOperator8.ttf" id="3_fp2oq"]
 [ext_resource type="Texture2D" uid="uid://bx2o80o7j5g7f" path="res://assets/cenários/PALCIODOCONHECIMENTO-PALCIODOCONHECIMENTO-PALCIODO.png" id="3_yosvi"]
-[ext_resource type="AudioStream" uid="uid://d2nst5woyg6wf" path="res://assets/audios/main_menu_TTS.mp3" id="5_yosvi"]
+[ext_resource type="AudioStream" uid="uid://dkvk6rhb5rej6" path="res://assets/audios/new_intro/intro_game.ogg" id="5_yosvi"]
 
 [node name="Node2D" type="Node2D" unique_id=169983493]
 script = ExtResource("1_q2qps")
@@ -50,7 +50,6 @@ text = "JOGAR"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1049048901]
 stream = ExtResource("5_yosvi")
-volume_db = -20.0
 autoplay = true
 
 [connection signal="mouse_entered" from="CanvasLayer/Jogar" to="." method="_on_mouse_entered"]

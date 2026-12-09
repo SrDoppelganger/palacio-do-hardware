@@ -1,9 +1,9 @@
-CanvasLayer
-Sprite2D
 Node
+CanvasLayer
+AnimationPlayer
+Sprite2D
 RichTextLabel
 ColorRect
-AnimationPlayer
 AudioStreamPlayer2D
 AudioListener2D
 AudioStreamPlayer
